@@ -223,7 +223,7 @@ Darkstar's macOS build is not notarized, so Gatekeeper warns on first launch. Ei
 
 - **Focus Mode** (on by default) shows the selected entity and its neighborhood. With nothing selected, the canvas shows a "select an entity" message instead of a graph. Select something in Classes/Individuals, or turn Focus Mode off to see the whole ontology (capped at 500 edges).
 - Check the filter checkboxes: **Individuals**, **Schema**, **Inferred** — if all are off, nothing is drawn.
-- A search term in the menu-bar search box filters the graph too. Click **Close** when done.
+- A search term in the menu-bar search box filters the graph too. Clear it.
 - Large ontologies show a warning above 150 nodes with one-click fixes (enable Focus Mode, reduce expansion depth, hide schema or individuals).
 
 ### Where did my tab go?
