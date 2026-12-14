@@ -37,9 +37,9 @@ SHACL shapes describe what good data looks like ("every Person must have a label
 
 | # | Severity | Focus node | Path | Problem |
 |---|---|---|---|---|
-| 59 | 🔴 Violation | `ex:BrokenRecord` | `ex:age` | Age is `-3`, below the allowed minimum 0 |
-| 60 | 🔴 Violation | `ex:BrokenRecord` | `ex:registrationNumber` | `"ABC"` does not match the pattern `^[0-9]{4}-[0-9]{3}$` (YYYY-NNN) |
-| 61 | 🟡 Warning | `ex:UnnamedLaborer` | `rdfs:label` | No label (the shape sets `sh:severity sh:Warning` for missing labels) |
+| 1 | 🔴 Violation | `ex:BrokenRecord` | `ex:age` | Age is `-3`, below the allowed minimum 0 |
+| 2 | 🔴 Violation | `ex:BrokenRecord` | `ex:registrationNumber` | `"ABC"` does not match the pattern `^[0-9]{4}-[0-9]{3}$` (YYYY-NNN) |
+| 3 | 🟡 Warning | `ex:UnnamedLaborer` | `rdfs:label` | No label (the shape sets `sh:severity sh:Warning` for missing labels) |
 
 ![SHACL validation results for the sample](https://raw.githubusercontent.com/tsarkr/darkstar/main/wiki/images/en/30-shacl.png)
 *The SHACL tab after loading `showcase.shacl.ttl`: non-conformant banner, severity filters, and the 3 planted issues.*
@@ -68,13 +68,6 @@ ex:PersonShape a sh:NodeShape ;
         sh:maxInclusive 130
     ] ;
     sh:property [
-        sh:path ex:age ;
-        sh:maxCount 1 ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:maxInclusive 130
-    ] ;
-    sh:property [
         sh:path ex:registrationNumber ;
         sh:minCount 1 ;
         sh:pattern "^[0-9]{4}-[0-9]{3}$" ;
@@ -93,12 +86,6 @@ Note `sh:targetClass ex:Person` also covers *inferred* Persons (Activists, Labor
 - Problem nodes get a **severity ring** in the graph (red/orange/blue). **🧹 Clear Highlights** removes the rings.
 - Zero results shows a congratulatory message instead of a table. If your *filters* hide everything, you just get an empty table — check the severity checkboxes.
 
-### Fixing the sample and re-validating
-
-1. In the **SPARQL** tab, run the age fix from [Queries](Queries) §6 (Dry Run first): negative ages become 30. One violation disappears.
-2. Select `ex:UnnamedLaborer` and give it a label in the Property Editor. The warning disappears.
-3. Click **▶ Validate** again. Only the registration-number pattern violation remains — fix `"ABC"` to something like `"1919-100"` and the banner turns **✅ Conforms**.
-
 ### Exporting the report
 
 - **📋 Copy TSV** copies the results as tab-separated values for a spreadsheet.
@@ -108,7 +95,9 @@ Note `sh:targetClass ex:Person` also covers *inferred* Persons (Activists, Labor
 
 ### Fixing the sample and re-validating
 
-1. In the **SPARQL** click **▶ Validate** again. Only the registration-number pattern violation remains — fix `"ABC"` to something like `"1919-100"` and the banner turns **✅ Conforms**.
+1. In the **SPARQL** tab, run the age fix from [Queries](Queries) §6 (Dry Run first): negative ages become 30. One violation disappears.
+2. Select `ex:UnnamedLaborer` and give it a label in the Property Editor. The warning disappears.
+3. Click **▶ Validate** again. Only the registration-number pattern violation remains — fix `"ABC"` to something like `"1919-100"` and the banner turns **✅ Conforms**.
 
 ### Built-in examples and auto-generation
 
@@ -149,9 +138,6 @@ After choosing, **🔄 Refresh** re-runs the comparison. The **🧠 Compare Infe
 
 - Filter checkboxes: **🟢 + Added: N**, **🔴 − Removed: N**, plus four category filters (Schema / Individual / Annotation / Inferred) and a text filter (`Filter diff...`).
 - Columns: Change / Category / Subject / Predicate / Object·Expression / Action. Rows are marked `+ ADD` or `− DEL`.
-- **🎯** focuses the entity in the graph; clicking a label selects it. Manchester-expression objects are shown in yellow monospace and are not clickable.
-- **↩ Revert** (on an added axiom) removes it again. **➕ Restore** (on a removed axiom) brings it back. No confirmation dialog — but every action is undoable via **Edit → Undo** / History.
-- **📥 Merge All Missing (N)** restores *all* removed axioms at once, as one undoable batch. It only appears when there are removed axioms.
 - **🎯** focuses the entity in the graph; clicking a label selects it. Manchester-expression objects are shown in yellow monospace and are not clickable.
 - **↩ Revert** (on an added axiom) removes it again. **➕ Restore** (on a removed axiom) brings it back. No confirmation dialog — but every action is undoable via **Edit → Undo** / History.
 - **📥 Merge All Missing (N)** restores *all* removed axioms at once, as one undoable batch. It only appears when there are removed axioms.
@@ -213,7 +199,6 @@ If your file declares `owl:imports`, Darkstar loads the imported ontologies alon
 
 - The tree shows imports by depth: green `✔` + IRI + source and triple count for successes, red `✖` + error for failures.
 - **Resolution order:** `catalog-v001.xml` next to the file → `file:` IRIs → a same-named file in the same folder → web download.
-- **Resolution order:** `catalog-v001.xml` next to the file → `file:` IRIs → a same-named file in the same folder → web download.
 - **🔄 Reload imports** re-loads imports and re-runs reasoning — use it after fixing a path or adding the missing file.
 - Imported axioms take part in reasoning and browsing (they appear in the Property Editor as read-only "Imported" axioms), but they are **not written into your file when you save**. Your file keeps only its own asserted triples plus the `owl:imports` declaration.
 
@@ -221,7 +206,7 @@ If your file declares `owl:imports`, Darkstar loads the imported ontologies alon
 
 ## 5. Exporting the inferred graph
 
-**File → Export Inferred Graph...** writes asserted **plus** inferred triples to a separate file (default `inferred.ttl`). Use it to hand results to a tool that has no reasoner, or to inflate everything the reasoner derived.
+**File → Export Inferred Graph...** writes asserted **plus** inferred triples to a separate file (default `inferred.ttl`). Use it to hand results to a tool that has no reasoner, or to inspect everything the reasoner derived.
 
 - Your working file and recent-files list are **not** changed.
 - ⚠ The exported file contains inferred triples as plain asserted triples. If you later open and edit it in Darkstar, those facts no longer update when the source axioms change. Keep the original as your source of truth.
@@ -242,7 +227,7 @@ The format is detected from the **file contents first**, not just the extension.
 | Action | Format rule |
 |---|---|
 | **Save** | Overwrites in the **format detected when the file was opened** — even if the extension says otherwise. ⚠ Renaming `ontology.ttl` to `ontology.owl` does not change what Save writes. |
-| **Save As...** | Format follows the **extension you choose**: `.ttl` Turtle, `.owl`/`.rdf`/`.xml` RDF/XML, `.owx` OWL/XML, `.jsonld`/`.json` JSON-LD, `.nt` N-Triples. Unknown extension → Turtle. Default name `ontology.ttl`. |
+| **Save As...** | Format follows the **extension you choose**: `.ttl` Turtle, `.owl`/`.rdf`/`.xml` RDF/XML, `.jsonld`/`.json` JSON-LD, `.nt` N-Triples. Unknown extension → Turtle. Default name `ontology.ttl`. |
 | **Export Inferred Graph...** | Asserted + inferred, to a new file (default `inferred.ttl`). |
 
 Save and Save As write **asserted triples only** — no inferred triples, no imported axioms.
